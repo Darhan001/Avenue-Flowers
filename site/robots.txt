@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Поисковые и ИИ-боты: публичные страницы открыты
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: YandexBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://avenue-flowers-osh.pages.dev/sitemap.xml
