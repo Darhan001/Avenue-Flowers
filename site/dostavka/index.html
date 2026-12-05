@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://ujzkqzmxjgtgckbnlqji.supabase.co https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms; connect-src 'self' https://ujzkqzmxjgtgckbnlqji.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://ujzkqzmxjgtgckbnlqji.supabase.co https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms; connect-src 'self' https://ujzkqzmxjgtgckbnlqji.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <title>Доставка цветов по Ошу — как заказать | Avenue Flowers</title>
 <meta name="description" content="Доставка цветов и букетов по Ошу ежедневно 9:00–23:00. Заказ в WhatsApp +996 501 210 123, самовывоз: ул. Алымбека Датка, 200. Рассрочка Zero, M+, Cash2u.">
 <link rel="canonical" href="https://avenue-flowers-osh.pages.dev/dostavka/">
@@ -14,9 +14,9 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Avenue Flowers">
 <meta property="og:title" content="Доставка цветов по Ошу — как заказать | Avenue Flowers"><meta property="og:description" content="Доставка цветов и букетов по Ошу ежедневно 9:00–23:00. Заказ в WhatsApp +996 501 210 123, самовывоз: ул. Алымбека Датка, 200. Рассрочка Zero, M+, Cash2u.">
 <meta property="og:url" content="https://avenue-flowers-osh.pages.dev/dostavka/"><meta property="og:image" content="https://avenue-flowers-osh.pages.dev/assets/spray-roses.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=c703ce2a">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-cyrillic-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1166abf2">
 <style>
 .sp-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
 .sp-head{position:sticky;top:0;z-index:40;background:rgba(21,11,25,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -47,26 +47,35 @@ a.add{display:flex;align-items:center;justify-content:center;text-decoration:non
 details.faq{border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#1E1124;margin-bottom:10px}
 details.faq summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:17px;list-style:none}
 details.faq p{margin:0;padding:0 18px 16px}
-@media (max-width:760px){.sp-nav{display:none}}
+.sp-head .lang{margin-left:auto}
+.sp-head .sp-nav{margin-left:0}
+@media (min-width:761px){.sp-head .sp-nav{margin-left:8px}}
+@media (max-width:760px){.sp-head .sp-wrap{flex-wrap:wrap;padding-bottom:8px}.sp-nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.sp-nav::-webkit-scrollbar{display:none}.sp-nav a{white-space:nowrap;border:1px solid rgba(255,255,255,.12)}}
+.sp-sec ol{padding-left:22px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://avenue-flowers-osh.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Доставка", "item": "https://avenue-flowers-osh.pages.dev/dostavka/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как заказать цветы с доставкой в Оше?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите букет на сайте и нажмите «Заказать в WhatsApp» или напишите на +996 501 210 123. Флорист подтвердит наличие, цену и время доставки."}}, {"@type": "Question", "name": "Сколько стоит доставка?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость и время доставки зависят от адреса — флорист назовёт их в WhatsApp при оформлении заказа."}}, {"@type": "Question", "name": "Можно забрать букет самостоятельно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, самовывоз из мастерской: ул. Алымбека Датка, 200, Ош. Работаем ежедневно с 9:00 до 23:00."}}, {"@type": "Question", "name": "Есть ли рассрочка?", "acceptedAnswer": {"@type": "Answer", "text": "Да, оплату можно разделить через Zero, M+, Cash2u и payDa."}}, {"@type": "Question", "name": "Можно заказать цветы в Ош из другого города или страны?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Напишите в WhatsApp адрес получателя и пожелания — букет доставят по Ошу."}}, {"@type": "Question", "name": "Соберёте букет под мой бюджет?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Назовите сумму и пожелания по цветам и цвету — флорист соберёт букет из свежих цветов."}}]}</script>
 </head>
 <body style="background:#150B19;color:#FBF2F6;font-family:Manrope,system-ui,sans-serif;margin:0">
 <header class="sp-head"><div class="sp-wrap"><a class="sp-logo" href="/"><img src="/assets/logo.webp" alt="Avenue Flowers" width="38" height="38">Avenue Flowers</a>
-<nav class="sp-nav" aria-label="Меню"><a href="/">Главная</a><a href="/bukety/">Букеты</a><a href="/kyz-uzatuu/">Кыз узатуу</a><a href="/dostavka/" aria-current=page>Доставка</a><a href="/ky/">Кыргызча</a></nav></div></header><main class="sp-wrap">
+<div class="lang" role="group" aria-label="Тил / Язык"><a href="/" lang="ru" hreflang="ru" aria-current=true>RU</a><a href="/ky/" lang="ky" hreflang="ky">KY</a></div>
+<nav class="sp-nav" aria-label="Меню"><a href="/bukety/">Каталог</a><a href="/kyz-uzatuu/">Декор и кыз узатуу</a><a href="/#reviews">Отзывы</a><a href="/dostavka/" aria-current=page>Доставка</a><a href="/#contacts">Контакты</a></nav></div></header><main class="sp-wrap">
 <nav class="sp-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> › Доставка</nav>
 <section class="sp-hero"><h1>Доставка цветов по Ошу</h1>
-<p>Avenue Flowers доставляет букеты по Ошу. Заказ — через сайт или WhatsApp, можно оформить рассрочку. Мастерская работает ежедневно с 9:00 до 23:00.</p>
+<p>Avenue Flowers доставляет букеты по Ошу. Заказ — через сайт или WhatsApp. Мастерская работает ежедневно с 9:00 до 23:00.</p>
 <div class="sp-cta"><a class="sp-btn" href="https://wa.me/996501210123" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="sp-btn ghost" href="/bukety/">Выбрать букет</a></div></section>
 <section class="sp-sec"><h2>Как заказать</h2><ol><li>Выберите букет на сайте или назовите свой бюджет.</li><li>Напишите в WhatsApp: <a href="https://wa.me/996501210123" data-phone style="color:#F0B4D6">+996 501 210 123</a> — укажите адрес, дату и время.</li><li>Флорист подтвердит наличие и цену, соберёт букет и передаст курьеру.</li></ol></section>
 <section class="sp-sec"><h2>Контакты</h2><div class="sp-info">
 <div><b>Адрес</b><span data-addr>ул. Алымбека Датка, 200</span>, Ош</div><div><b>Часы работы</b>Ежедневно <span data-hours>9:00–23:00</span></div>
-<div><b>WhatsApp</b><a href="https://wa.me/996501210123" data-phone style="color:#FBF2F6">+996 501 210 123</a></div><div><b>Рассрочка</b>Zero, M+, Cash2u, payDa</div>
+<div><b>WhatsApp</b><a href="https://wa.me/996501210123" data-phone style="color:#FBF2F6">+996 501 210 123</a></div>
 <div hidden><b>Доставка</b><span data-set="delivery_info"></span></div><div hidden><b>Оплата</b><span data-set="pay_info"></span></div></div>
 <p style="margin-top:14px"><a href="https://2gis.kg/osh/firm/70000001087489072" target="_blank" rel="noopener" style="color:#F0B4D6">Открыть на карте 2ГИС ↗</a></p></section>
+<section class="sp-sec" id="abroad"><h2>Заказ из другой страны или города</h2>
+<p>Вы в России, Казахстане, Турции или другом городе, а получатель — в Оше? Оформите заказ в WhatsApp.</p>
+<ol><li>Выберите букет на сайте или назовите бюджет.</li><li>Напишите в WhatsApp адрес и телефон получателя в Оше, дату и текст открытки.</li><li>Флорист подтвердит наличие, цену, доставку и способ оплаты.</li></ol>
+<div class="sp-cta"><a class="sp-btn" data-abroad href="https://wa.me/996501210123" target="_blank" rel="noopener">Заказать из другой страны</a></div></section>
 <section class="sp-sec"><h2>Частые вопросы</h2><details class="faq"><summary>Как заказать цветы с доставкой в Оше?</summary><p>Выберите букет на сайте и нажмите «Заказать в WhatsApp» или напишите на +996 501 210 123. Флорист подтвердит наличие, цену и время доставки.</p></details><details class="faq"><summary>Сколько стоит доставка?</summary><p>Стоимость и время доставки зависят от адреса — флорист назовёт их в WhatsApp при оформлении заказа.</p></details><details class="faq"><summary>Можно забрать букет самостоятельно?</summary><p>Да, самовывоз из мастерской: ул. Алымбека Датка, 200, Ош. Работаем ежедневно с 9:00 до 23:00.</p></details><details class="faq"><summary>Есть ли рассрочка?</summary><p>Да, оплату можно разделить через Zero, M+, Cash2u и payDa.</p></details><details class="faq"><summary>Можно заказать цветы в Ош из другого города или страны?</summary><p>Да. Напишите в WhatsApp адрес получателя и пожелания — букет доставят по Ошу.</p></details><details class="faq"><summary>Соберёте букет под мой бюджет?</summary><p>Да. Назовите сумму и пожелания по цветам и цвету — флорист соберёт букет из свежих цветов.</p></details></section>
-<section class="sp-sec"><h2>Ещё на сайте</h2><div class="sp-links"><a href="/bukety/">Букеты с ценами</a><a href="/kyz-uzatuu/">Кыз узатуу</a><a href="/ky/">Кыргызча</a></div></section>
+<section class="sp-sec"><h2>Ещё на сайте</h2><div class="sp-links"><a href="/bukety/">Букеты с ценами</a><a href="/kyz-uzatuu/">Кыз узатуу</a></div></section>
 </main><footer class="sp-foot"><div class="sp-wrap"><p style="margin:0 0 10px">Avenue Flowers — цветочная мастерская в Оше. Адрес: <span data-addr>ул. Алымбека Датка, 200</span>, Ош. Ежедневно <span data-hours>9:00–23:00</span>. WhatsApp: <a href="https://wa.me/996501210123" data-phone>+996 501 210 123</a>.</p>
-<p style="margin:0 0 10px"><a href="/">Главная</a> · <a href="/bukety/">Букеты</a> · <a href="/kyz-uzatuu/">Кыз узатуу</a> · <a href="/dostavka/">Доставка</a> · <a href="/ky/">Кыргызча</a></p><p style="margin:0"><a href="https://www.instagram.com/avenueflowers_osh/" rel="noopener" target="_blank">Instagram</a> · <a href="https://2gis.kg/osh/firm/70000001087489072" rel="noopener" target="_blank">2ГИС</a></p></div></footer>
-<script src="/assets/sub.js?v=2a448c13" defer></script>
+<p style="margin:0 0 10px"><a href="/bukety/">Каталог</a> · <a href="/kyz-uzatuu/">Декор и кыз узатуу</a> · <a href="/#reviews">Отзывы</a> · <a href="/dostavka/">Доставка</a> · <a href="/#contacts">Контакты</a></p><p style="margin:0"><a href="https://www.instagram.com/avenueflowers_osh/" rel="noopener" target="_blank">Instagram</a> · <a href="https://2gis.kg/osh/firm/70000001087489072" rel="noopener" target="_blank">2ГИС</a></p></div></footer>
+<script src="/assets/sub.js?v=7f01bbb6" defer></script>
 </body></html>
