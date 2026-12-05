@@ -58,7 +58,12 @@
     track('whatsapp_click',items.length===1?items[0].id:null);
     if(on&&window.gtag)try{gtag('event','generate_lead',{value:total||0,currency:'KGS'});}catch(e){}
   }
-  window.AFX={on:on,test:test,source:SRC,sid:sid,track:track,order:order};
+  /* сторонняя аналитика грузится после первой отрисовки: не мешает LCP */
+  function later(fn){var done=false,ev=['pointerdown','keydown','scroll','touchstart'];
+    function go(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,go,true);});try{fn();}catch(e){}}
+    function arm(){setTimeout(go,4000);ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true,once:true});});}
+    if(document.readyState==='complete')arm();else addEventListener('load',arm,{once:true});}
+  window.AFX={on:on,test:test,source:SRC,sid:sid,track:track,order:order,later:later};
 })();
 
 /* Подстраницы: живые цены/фото из админки + контакты. Кнопка заказа открывает WhatsApp. */
@@ -114,9 +119,9 @@
   function an(s){
     if(!AFX.on)return;
     var g=(s.ga4_id||'').trim(),c=(s.clarity_id||'').trim();
-    if(g&&/^G-[A-Z0-9]+$/i.test(g)){var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(g);document.head.appendChild(sc);
+    if(g&&/^G-[A-Z0-9]+$/i.test(g)){AFX.later(function(){var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(g);document.head.appendChild(sc);});
       window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',g,{anonymize_ip:true,allow_google_signals:false});}
-    if(c&&/^[a-z0-9]+$/i.test(c)){(function(w,d,a,r,i){w[a]=w[a]||function(){(w[a].q=w[a].q||[]).push(arguments)};var t=d.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;var y=d.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',c);}
+    if(c&&/^[a-z0-9]+$/i.test(c)){(function(w,d,a,r,i){w[a]=w[a]||function(){(w[a].q=w[a].q||[]).push(arguments)};AFX.later(function(){var t=d.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;var y=d.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});})(window,document,'clarity','script',c);}
   }
   function get(p){var c=new AbortController();setTimeout(function(){c.abort();},6000);return fetch(SB+'/rest/v1/'+p,{headers:H,signal:c.signal,cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
   window.AN=an;
