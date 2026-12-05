@@ -541,7 +541,10 @@
   function fmt(n){return n?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'';}
   function ddmm(d){if(!d)return'';var p=String(d).split('-');return p[2]+'.'+p[1]+'.'+p[0];}
   var ICON='';try{var b0=document.querySelector('.pcard .add svg');if(b0)ICON=b0.outerHTML;}catch(e){}
+  var KY=document.documentElement.lang==='ky';
   function card(it){
+    if(KY&&it.name_ky){it=Object.assign({},it,{name:it.name_ky,alt:it.name_ky});}
+    if(it.photo&&!/^(https?:|\/)/.test(it.photo))it=Object.assign({},it,{photo:'/'+it.photo});
     var p=it.confirmed_price||it.published_price,scope=it.price_scope||(it.section==='events'?'за фотозону':''),price;
     var sale=it.sale_price,badge='';
     if(p&&sale&&sale<p){badge='<span class="sale-badge">−'+Math.round((1-sale/p)*100)+'%</span>';
