@@ -1,3 +1,66 @@
+/* Обезличенная аналитика Avenue Flowers: события, источник визита, заявки. */
+(function(){
+  if(window.AFX)return;
+  var SB='https://ujzkqzmxjgtgckbnlqji.supabase.co',KEY='sb_publishable_RTOnq5wVUwlBBF0II_0c1Q_WfcWCvzi';
+  var on=SB.indexOf('http')===0&&!!window.fetch;
+  var test=false;
+  try{
+    var q0=new URLSearchParams(location.search);
+    if(q0.get('af_test')==='1')localStorage.setItem('af_test','1');
+    if(q0.get('af_test')==='0')localStorage.removeItem('af_test');
+    test=localStorage.getItem('af_test')==='1';
+  }catch(e){}
+  var bot=!!navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview|pagespeed/i.test(navigator.userAgent||'');
+  if(test||bot)on=false;
+  function sid(){try{var v=sessionStorage.getItem('af_sid');if(!v){v=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12);sessionStorage.setItem('af_sid',v);}return v;}catch(e){return null;}}
+  function clean(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_.\-]/g,'').slice(0,20);}
+  function source(){
+    try{var s0=sessionStorage.getItem('af_src');if(s0)return s0;}catch(e){}
+    var r='',q;
+    try{q=new URLSearchParams(location.search);}catch(e){q={get:function(){return null;}};}
+    var us=clean(q.get('utm_source')),uc=clean(q.get('utm_campaign'));
+    if(us)r=us+(uc?'/'+uc:'');
+    else if(q.get('gclid'))r='google/ads';
+    else{
+      var h='';try{h=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+      if(h&&h!==location.hostname){
+        if(/instagram\./.test(h))r='instagram';
+        else if(/google\./.test(h))r='google';
+        else if(/2gis\./.test(h))r='2gis';
+        else if(/yandex\.|ya\.ru/.test(h))r='yandex';
+        else if(/bing\./.test(h))r='bing';
+        else if(/facebook\.|fb\.com|threads\./.test(h))r='facebook';
+        else if(/whatsapp\./.test(h))r='whatsapp';
+        else if(/netlify\.app$/.test(h))r='';
+        else r=clean(h.replace(/^www\./,''));
+      }
+      if(!r&&q.get('fbclid'))r='meta';
+    }
+    if(!r){try{var ft=JSON.parse(localStorage.getItem('af_ft')||'null');if(ft&&Date.now()-ft.t<30*864e5)r=ft.s;}catch(e){}}
+    else{try{localStorage.setItem('af_ft',JSON.stringify({s:r,t:Date.now()}));}catch(e){}}
+    if(!r)r='direct';
+    r=r.slice(0,40);
+    try{sessionStorage.setItem('af_src',r);}catch(e){}
+    return r;
+  }
+  var SRC=source();
+  function post(path,body){
+    if(!on)return;
+    try{fetch(SB+'/rest/v1/'+path,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(function(){});}catch(e){}
+  }
+  function track(name,item){
+    post('events',{name:name,item_id:item||null,sid:sid(),source:SRC});
+    if(on&&window.gtag)try{gtag('event',name,item?{item_id:item}:{});}catch(e){}
+  }
+  function order(items,total,mode){
+    if(!items||!items.length)return;
+    post('orders',{items:items,total:Math.max(0,Math.round(total||0)),mode:mode==='pickup'?'pickup':'delivery',sid:sid(),source:SRC});
+    track('whatsapp_click',items.length===1?items[0].id:null);
+    if(on&&window.gtag)try{gtag('event','generate_lead',{value:total||0,currency:'KGS'});}catch(e){}
+  }
+  window.AFX={on:on,test:test,source:SRC,sid:sid,track:track,order:order};
+})();
+
 (function(){
   var b=document.getElementById('burger'),m=document.getElementById('mmenu');
   function menu(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.ic-open').toggleAttribute('hidden',o);b.querySelector('.ic-close').toggleAttribute('hidden',!o);}
@@ -106,6 +169,9 @@
     var nm=$('#fName').value.trim(),c=$('#fNote').value.trim();
     var cd=(document.getElementById('fCard')||{value:''}).value.trim();
     if(nm)L.push('Имя: '+nm);if(cd)L.push('Текст открытки: '+cd);if(c)L.push('Пожелания: '+c);
+    var fp=document.getElementById('fPhoto'),fa=document.getElementById('fAnon');
+    if(fp&&fp.checked)L.push('Прошу прислать фото букета перед отправкой');
+    if(fa&&fa.checked&&mode()==='delivery')L.push('Анонимная доставка — не называть отправителя');
     return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
   }
   try{var t=new Date();$('#fDate').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}catch(e){}
@@ -172,17 +238,9 @@
   function abs(p){return /^https?:/.test(p)?p:SITE+String(p).replace(/^\.?\//,'');}
   function fmt(n){return n?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'';}
 
-  /* ===== аналитика: только обезличенные события ===== */
-  var on=SB.indexOf('http')===0;
-  function sid(){try{var s=sessionStorage.getItem('af_sid');if(!s){s=Math.random().toString(36).slice(2,10);sessionStorage.setItem('af_sid',s);}return s;}catch(e){return null;}}
-  function post(path,body){
-    if(!on)return;
-    try{fetch(SB+'/rest/v1/'+path,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(function(){});}catch(e){}
-  }
-  function track(name,item){
-    post('events',{name:name,item_id:item||null,sid:sid()});
-    if(window.gtag)try{gtag('event',name,item?{item_id:item}:{});}catch(e){}
-  }
+  /* ===== аналитика: общий модуль track.js (AFX) ===== */
+  var AFX=window.AFX||{on:false,track:function(){},order:function(){}};
+  function track(name,item){AFX.track(name,item);}
   window.AFT=track;
   var ga4=false,cl=false;
   window.AFA={cfg:function(s){
@@ -198,7 +256,8 @@
       document.querySelectorAll('[data-set="delivery_info"]').forEach(function(e){e.textContent=di;e.hidden=!di;});
       document.querySelectorAll('[data-set="pay_info"]').forEach(function(e){e.textContent=pi;e.hidden=!pi;});
     }
-    var g=(s.ga4_id||'').trim(), c=(s.clarity_id||'').trim();
+    services(s);
+    var g=AFX.on?(s.ga4_id||'').trim():'', c=AFX.on?(s.clarity_id||'').trim():'';
     if(g&&!ga4&&/^G-[A-Z0-9]+$/i.test(g)){ga4=true;
       var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(g);document.head.appendChild(sc);
       window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
@@ -210,13 +269,30 @@
   }};
   track('view');
 
+  /* ===== доп. услуги: показываются только если владелец включил их в админке ===== */
+  function services(s){
+    var fs=document.querySelector('#cartForm .fs');if(!fs)return;
+    var box=document.getElementById('svcBox');
+    var list=[];
+    if(s.svc_photo)list.push(['fPhoto','Прислать фото букета перед отправкой']);
+    if(s.svc_anon)list.push(['fAnon','Анонимная доставка — не называть отправителя']);
+    if(!list.length){if(box)box.remove();return;}
+    if(!box){box=document.createElement('fieldset');box.id='svcBox';box.className='fs svc';fs.after(box);}
+    box.innerHTML='<legend>Услуги</legend>';
+    list.forEach(function(x){
+      var l=document.createElement('label');l.className='opt';
+      l.innerHTML='<input type="checkbox" id="'+x[0]+'"> ';l.appendChild(document.createTextNode(x[1]));
+      box.appendChild(l);
+    });
+  }
+
   /* поля с личными данными не попадают в записи сеансов */
   ['#fAddr','#fName','#fNote','#fCard'].forEach(function(s){var el=$(s);if(el){el.setAttribute('data-clarity-mask','true');el.setAttribute('data-clarity-unmask','false');}});
 
   /* ===== разбор карточек ===== */
   var COLORS=[['бордов','Бордовые'],['розов','Розовые'],['бел','Белые'],['красн','Красные'],['голуб','Голубые'],['пудров','Пудровые'],['бирюзов','Бирюзовые'],['микс','Микс']];
   var CATS=[['examples','Букеты'],['combo','Комбо'],['toys','Игрушки'],['kyz','Кыз узатуу'],['events','Декор']];
-  var BUCKETS=[['0-4000','до 4 000 сом',0,4000],['4000-8000','4 000–8 000',4000,8000],['8000-15000','8 000–15 000',8000,15000],['15000+','от 15 000',15000,1e9]];
+  var BUCKETS=[['fl2000','Букеты до 2 000 сом',1,2001,1],['0-4000','до 4 000 сом',1,4000],['4000-8000','4 000–8 000',4000,8000],['8000-15000','8 000–15 000',8000,15000],['15000+','от 15 000',15000,1e9]];
   function meta(card){
     var it={};try{it=JSON.parse(card.getAttribute('data-item'))||{};}catch(e){}
     var p=it.confirmed_price||it.published_price||0;
@@ -249,16 +325,17 @@
     var all=cards().map(meta);
     var cats=CATS.filter(function(c){return all.some(function(m){return m.sec===c[0];});});
     fill($('#fCat'),cats.map(function(c){return [c[0],c[1]];}),'cat');
-    var pr=BUCKETS.filter(function(b){return all.some(function(m){return m.price>=b[2]&&m.price<b[3];});}).map(function(b){return [b[0],b[1]];});
+    var pr=BUCKETS.filter(function(b){return all.some(function(m){return inB(m,b);});}).map(function(b){return [b[0],b[1]];});
     fill($('#fPrice'),pr,'price');
     var cols=[];COLORS.forEach(function(c){if(all.some(function(m){return m.colors.indexOf(c[1])>=0;}))cols.push([c[1],c[1]]);});
     fill($('#fColor'),cols,'color');
     var oc=[];['Кыз узатуу','Свадьба и той','С игрушкой'].forEach(function(o){if(all.some(function(m){return m.occ.indexOf(o)>=0;}))oc.push([o,o]);});
     fill($('#fOcc'),oc,'occ');
   }
+  function inB(m,b){return m.price>0&&m.price>=b[2]&&m.price<b[3]&&(!b[4]||m.sec==='examples'||m.sec==='combo');}
   function match(m){
     if(state.cat&&m.sec!==state.cat)return false;
-    if(state.price){var b=BUCKETS.filter(function(x){return x[0]===state.price;})[0];if(b&&!(m.price>=b[2]&&m.price<b[3]))return false;}
+    if(state.price){var b=BUCKETS.filter(function(x){return x[0]===state.price;})[0];if(b&&!inB(m,b))return false;}
     if(state.color&&m.colors.indexOf(state.color)<0)return false;
     if(state.occ&&m.occ.indexOf(state.occ)<0)return false;
     return true;
@@ -334,7 +411,7 @@
       add.parentNode.insertBefore(row,add);row.appendChild(add);
       var q=document.createElement('button');q.type='button';q.className='pq';q.setAttribute('aria-label','Заказать «'+(m.name||'')+'» в WhatsApp');
       q.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg>';
-      q.addEventListener('click',function(){track('whatsapp_click',m.id);window.open(waText(m),'_blank','noopener');});
+      q.addEventListener('click',function(){AFX.order([{id:m.id,name:m.name,q:1,price:m.price||0}],m.price||0,'delivery');window.open(waText(m),'_blank','noopener');});
       row.appendChild(q);
       add.addEventListener('click',function(){track('add_to_cart',m.id);});
     }
@@ -373,7 +450,7 @@
     if(m.sale&&m.base&&m.sale<m.base)pz.innerHTML='<s>'+fmt(m.base)+'</s>'+fmt(m.sale)+' сом';
     else pz.textContent=m.price?fmt(m.price)+' сом'+(m.scope?' '+m.scope:''):'Цена по договорённости';
     var wa=lb.querySelector('.lb-wa');wa.href=waText(m);
-    wa.onclick=function(){track('whatsapp_click',m.id);};
+    wa.onclick=function(){AFX.order([{id:m.id,name:m.name,q:1,price:m.price||0}],m.price||0,'delivery');};
     var multi=shown().length>1;
     lb.querySelector('.lb-prev').hidden=!multi;lb.querySelector('.lb-next').hidden=!multi;
     lb.hidden=false;document.body.classList.add('lock');
@@ -412,7 +489,8 @@
 
   /* ===== заявка: события и запись заказа ===== */
   var send=$('#cartSend');
-  if(send)send.addEventListener('click',function(){
+  if(send)send.addEventListener('click',function(e){
+    if(e.defaultPrevented)return;
     var c=[];try{c=JSON.parse(localStorage.getItem('af_cart3')||'[]')||[];}catch(e){}
     if(!c.length)return;
     var g=document.querySelector('input[name="get"]:checked');
@@ -420,11 +498,21 @@
       var p=i.kind==='confirmed'?i.price:(i.kind==='budget'?i.budget:(i.pub||0));
       tot+=(p||0)*i.q;return {id:i.id,name:i.name,q:i.q,price:p||0};
     });
-    post('orders',{items:list,total:tot,mode:g?g.value:'delivery',sid:sid()});
-    track('whatsapp_click',null);
-    if(window.gtag)try{gtag('event','begin_checkout',{value:tot,currency:'KGS'});}catch(e){}
+    AFX.order(list,tot,g?g.value:'delivery');
   });
   document.querySelectorAll('[data-open-cart],#cartFab').forEach(function(b){b.addEventListener('click',function(){track('cart_open');setTimeout(ups,40);});});
+
+  /* ===== прямые переходы в WhatsApp (без корзины) ===== */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+    if(!a||a.id==='cartSend'||a.id==='abroadWa'||a.classList.contains('lb-wa'))return;
+    track('whatsapp_click','chat');
+  },true);
+
+  /* ===== заказ из другой страны ===== */
+  var ab=document.getElementById('abroadWa');
+  if(ab){ab.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Хочу заказать букет в Ош из другой страны/города.\nПолучатель в Оше (адрес, телефон):\nДата:\nТекст открытки:');
+    ab.addEventListener('click',function(){track('whatsapp_click','abroad');});}
 
   /* ===== связка с живыми данными ===== */
   function refresh(){cards().forEach(deco);build();apply();stock();ups();}
