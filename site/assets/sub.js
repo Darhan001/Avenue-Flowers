@@ -92,7 +92,7 @@
     if(!s)return;var wa=String(s.whatsapp||'').replace(/\D/g,'');
     if(wa.length>=9){WA=wa;document.querySelectorAll('a[href*="wa.me/996501210123"]').forEach(function(a){a.href=a.href.replace('996501210123',wa);});
       document.querySelectorAll('[data-phone]').forEach(function(e){e.textContent=s.phone_display||('+'+wa);});}
-    if(s.address)document.querySelectorAll('[data-addr]').forEach(function(e){e.textContent=s.address;});
+    if(s.address&&!KY)document.querySelectorAll('[data-addr]').forEach(function(e){e.textContent=s.address;});
     if(s.hours_open&&s.hours_close)document.querySelectorAll('[data-hours]').forEach(function(e){e.textContent=s.hours_open+'–'+s.hours_close;});
     var di=(s.delivery_info||'').trim(),pi=(s.pay_info||'').trim();
     document.querySelectorAll('[data-set="delivery_info"]').forEach(function(e){e.textContent=di;e.closest('li,p,div').hidden=!di;});
