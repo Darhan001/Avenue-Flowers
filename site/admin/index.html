@@ -46,6 +46,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(21,11,25,.94);backdrop-f
 .ord.ok{border-color:#2e9e63}
 .ord.ok .oa button[data-s=confirmed]{background:#2e9e63;color:#fff;border-color:#2e9e63}
 .ord.no{opacity:.55}
+.fsum{display:flex;align-items:center;gap:8px;font-size:13px;color:#8d7f90}
+.fsum input{width:120px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}
+.srct{width:100%;border-collapse:collapse;font-size:14px}.srct th,.srct td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.srct th:first-child,.srct td:first-child{text-align:left}
 h2{font-size:22px;margin:20px 0 6px}
 .muted{color:var(--soft);font-size:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
@@ -157,6 +160,13 @@ h2{font-size:22px;margin:20px 0 6px}
 <p class="muted" style="margin:0 0 10px">Показываются в заявке и на странице «Доставка». Пусто — ничего не показывается.</p>
 <button class="btn" type="submit">Сохранить контакты</button>
 </form>
+<h2 style="margin-top:28px">Услуги в заявке</h2>
+<p class="muted">Включайте только то, что магазин действительно делает. Пока выключено — на сайте этого нет.</p>
+<form id="fSvc">
+<label class="sw"><span><b>📷 Фото букета перед отправкой</b><br><small class="muted">Клиент сможет отметить галочку в заявке</small></span><input id="sSvcPhoto" type="checkbox"></label>
+<label class="sw"><span><b>🤫 Анонимная доставка</b><br><small class="muted">Курьер не называет отправителя</small></span><input id="sSvcAnon" type="checkbox"></label>
+<button class="btn" type="submit">Сохранить услуги</button>
+</form>
 </section>
 <section id="tStats" hidden>
 <h2>Статистика</h2>
@@ -165,10 +175,12 @@ h2{font-size:22px;margin:20px 0 6px}
 <div class="kpis" id="stKpi"></div>
 <h3 class="sth">Воронка</h3>
 <div class="fun" id="stFun"></div>
+<h3 class="sth">Источники</h3>
+<div id="stSrc"></div>
 <h3 class="sth">Популярные букеты</h3>
 <div class="list" id="stTop"></div>
 <h3 class="sth">Заявки</h3>
-<p class="muted">Отметьте «Заказ состоялся» — только такие заявки считаются выручкой.</p>
+<p class="muted">Проверьте сумму и нажмите «Заказ состоялся» — только такие заказы входят в выручку. Если цена была «по договорённости», впишите фактическую.</p>
 <div class="list" id="stOrders"></div>
 <h3 class="sth">Подключение аналитики</h3>
 <p class="muted">Вставьте свои ID — счётчики включатся сами. Пусто — счётчиков нет.</p>
@@ -202,6 +214,7 @@ h2{font-size:22px;margin:20px 0 6px}
 <div class="photo" id="ePhotoBox"><img id="ePhoto" alt="" hidden><span class="muted" id="ePhotoEmpty">Фото не выбрано</span>
 <label><input id="eFile" type="file" accept="image/*">📷 Выбрать фото</label></div>
 <label class="fld"><span>Название</span><input id="eName" required maxlength="80" placeholder="Например: 51 розовая роза"></label>
+<label class="fld"><span>Название на кыргызском (необязательно)</span><input id="eNameKy" maxlength="120" placeholder="Для страницы «Кыргызча»"></label>
 <label class="fld"><span>Раздел</span><select id="eSec"></select></label>
 <div class="row2">
 <label class="fld"><span>Цена, сом</span><input id="ePrice" inputmode="numeric" placeholder="Например 6500"></label>
@@ -320,7 +333,7 @@ function edit(it){
   cur=it||null;newFile=null;$('#eFile').value='';
   var d=it||{section:sec,visible:true};
   $('#eTitle').textContent=it?'Изменить':(sec==='events'?'Новый декор':'Новый букет');
-  $('#eName').value=d.name||'';sel.value=d.section;$('#ePrice').value=d.confirmed_price||'';$('#eScope').value=d.price_scope||'';
+  $('#eName').value=d.name||'';$('#eNameKy').value=d.name_ky||'';sel.value=d.section;$('#ePrice').value=d.confirmed_price||'';$('#eScope').value=d.price_scope||'';
   $('#eVis').checked=d.visible!==false;$('#eStock').checked=!!d.in_stock;$('#eSrc').value=d.source||'';
   if(!d.confirmed_price&&d.published_price)$('#ePrice').value=d.published_price;
   $('#eSaleOn').checked=!!d.sale_price;$('#eSale').value=d.sale_price||'';$('#ePct').value='';salePct();saleUI();
@@ -384,7 +397,7 @@ $('#fItem').addEventListener('submit',async function(e){
     }
     var sale=null;
     if($('#eSaleOn').checked){sale=num($('#eSale').value);if(!price||!sale||sale>=price){busy(b,false);toast('Проверьте цену по акции','bad');$('#eSale').focus();return;}}
-    var row={sale_price:sale,name:name,alt:name,section:sel.value,confirmed_price:price,price_scope:$('#eScope').value.trim()||null,visible:$('#eVis').checked,in_stock:$('#eStock').checked,source:$('#eSrc').value.trim()||null,photo:photo,updated_at:new Date().toISOString()};
+    var row={sale_price:sale,name:name,name_ky:$('#eNameKy').value.trim()||null,alt:name,section:sel.value,confirmed_price:price,price_scope:$('#eScope').value.trim()||null,visible:$('#eVis').checked,in_stock:$('#eStock').checked,source:$('#eSrc').value.trim()||null,photo:photo,updated_at:new Date().toISOString()};
     var r;
     if(cur)r=await sb.from('items').update(row).eq('id',cur.id).select();
     else{
@@ -415,7 +428,7 @@ async function loadSet(){
   $('#sWa').value=S.whatsapp||'';$('#sPhone').value=S.phone_display||'';$('#sAddr').value=S.address||'';
   $('#sOpen').value=(S.hours_open||'09:00').padStart(5,'0');$('#sClose').value=(S.hours_close||'23:00').padStart(5,'0');
   $('#sDwa').value=S.decor_phone||'';$('#sDphone').value=S.decor_phone_display||'';
-  $('#sDel').value=S.delivery_info||'';$('#sPay').value=S.pay_info||'';
+  $('#sDel').value=S.delivery_info||'';$('#sSvcPhoto').checked=!!S.svc_photo;$('#sSvcAnon').checked=!!S.svc_anon;$('#sPay').value=S.pay_info||'';
   $('#bOn').checked=!!S.banner_on;$('#bText').value=S.banner_text||'';$('#bLink').value=S.banner_link||'';prev();
   $('#sGa').value=S.ga4_id||'';$('#sCl').value=S.clarity_id||'';
 }
@@ -430,6 +443,13 @@ $('#fSet').addEventListener('submit',function(e){e.preventDefault();
   var wa=$('#sWa').value.replace(/\D/g,''),dwa=$('#sDwa').value.replace(/\D/g,'');
   if(wa&&wa.length<9){toast('Проверьте номер WhatsApp','bad');return;}
   saveSet({whatsapp:wa||null,phone_display:$('#sPhone').value.trim()||null,address:$('#sAddr').value.trim()||null,hours_open:hm($('#sOpen').value),hours_close:hm($('#sClose').value),decor_phone:dwa||null,decor_phone_display:$('#sDphone').value.trim()||null,delivery_info:$('#sDel').value.trim()||null,pay_info:$('#sPay').value.trim()||null},this.querySelector('button[type=submit]'));
+});
+$('#fSvc').addEventListener('submit',function(e){e.preventDefault();
+  var ph=$('#sSvcPhoto').checked,an=$('#sSvcAnon').checked;
+  if((ph&&!S.svc_photo)||(an&&!S.svc_anon)){
+    if(!confirm('Подтвердите: магазин действительно оказывает включаемые услуги? Клиенты увидят их в заявке.'))return;
+  }
+  saveSet({svc_photo:ph,svc_anon:an},this.querySelector('button[type=submit]'));
 });
 function prev(){$('#bPrev').textContent=$('#bText').value.trim()||'—';$('#bPrev').style.opacity=$('#bOn').checked?1:.4;}
 $('#bText').addEventListener('input',prev);$('#bOn').addEventListener('change',prev);
@@ -451,35 +471,36 @@ $('#fAn').addEventListener('submit',function(e){e.preventDefault();
   saveSet({ga4_id:g||null,clarity_id:c||null},this.querySelector('button[type=submit]'));
 });
 function pct(a,b){return b?Math.round(a/b*1000)/10:0;}
+var SRCN={direct:'Прямые заходы',instagram:'Instagram',google:'Google',"2gis":'2ГИС',yandex:'Яндекс',facebook:'Facebook',meta:'Instagram/Facebook (реклама)',whatsapp:'WhatsApp'};
+function srcName(x){var b=String(x||'direct').split('/')[0];return (SRCN[b]||b)+(String(x).indexOf('/')>0?' · '+String(x).split('/').slice(1).join('/'):'');}
+var ordCache=[];
 async function stats(){
   var from=new Date(Date.now()-stDays*864e5).toISOString();
   var kpi=$('#stKpi');kpi.innerHTML='<p class="muted">Считаю…</p>';
-  var ev=await sb.from('events').select('name,item_id').gte('created_at',from).limit(20000);
-  var or=await sb.from('orders').select('*').gte('created_at',from).order('created_at',{ascending:false}).limit(300);
-  if(ev.error||or.error){kpi.innerHTML='<p class="muted">Нет доступа к статистике. Выполните SQL-скрипт из инструкции.</p>';return;}
-  var E=ev.data||[],O=or.data||[];
-  var c={view:0,item_view:0,add_to_cart:0,cart_open:0,whatsapp_click:0};
-  E.forEach(function(x){if(c[x.name]!==undefined)c[x.name]++;});
-  var done=O.filter(function(o){return o.status==='confirmed';});
-  var rev=done.reduce(function(s,o){return s+(o.total||0);},0);
+  var st=await sb.rpc('af_stats',{p_days:stDays});
+  var or=await sb.from('orders').select('id,created_at,items,total,final_total,mode,status,source').gte('created_at',from).order('created_at',{ascending:false}).limit(300);
+  if(st.error||or.error){kpi.innerHTML='<p class="muted">Нет доступа к статистике.</p>';return;}
+  var S2=st.data||{},O=or.data||[];ordCache=O;
+  var V=S2.visitors||0;
   kpi.innerHTML=''
-   +kp(c.view,'Заходов на сайт')
-   +kp(O.length,'Заявок отправлено')
-   +kp(done.length,'Заказов состоялось')
-   +kp(fmt(rev)+' сом','Выручка по заказам');
-  var steps=[['Зашли',c.view],['Смотрели букет',c.item_view],['Добавили в заявку',c.add_to_cart],['Открыли заявку',c.cart_open],['Ушли в WhatsApp',O.length]];
-  var mx=Math.max.apply(null,steps.map(function(s){return s[1];}))||1;
-  $('#stFun').innerHTML=steps.map(function(s){
-    return '<div class="fstep"><span>'+s[0]+'</span><i class="fbar" style="width:'+Math.round(s[1]/mx*100)+'%"></i><b>'+s[1]+(s[0]==='Зашли'?'':' · '+pct(s[1],c.view)+'%')+'</b></div>';
-  }).join('');
-  var byItem={};
-  E.forEach(function(x){if(x.name==='add_to_cart'&&x.item_id)byItem[x.item_id]=(byItem[x.item_id]||0)+1;});
-  O.forEach(function(o){(o.items||[]).forEach(function(i){if(i.id)byItem[i.id]=(byItem[i.id]||0)+(i.q||1);});});
-  var top=Object.keys(byItem).map(function(k){return [k,byItem[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
-  var nm={};items.forEach(function(i){nm[i.id]=i.name;});
+   +kp(V,'Посетителей (уникальных сессий)')
+   +kp(S2.orders||0,'Заявок через корзину и кнопки букетов')
+   +kp(S2.confirmed||0,'Заказов подтверждено')
+   +kp(fmt(S2.revenue||0)+' сом','Выручка (только подтверждённые)')
+   +kp(pct(S2.confirmed||0,V)+'%','Конверсия в заказ')
+   +kp(pct(S2.confirmed||0,S2.orders||0)+'%','Заявки → заказ');
+  var steps=[['Зашли',V],['Смотрели фото букета',S2.item_view||0],['Добавили в заявку',S2.add_to_cart||0],['Открыли заявку',S2.cart_open||0],['Отправили заявку',S2.order_sessions||0],['Заказ подтверждён',S2.confirmed||0]];
+  var mx=Math.max.apply(null,steps.map(function(x){return x[1];}))||1;
+  $('#stFun').innerHTML=steps.map(function(x,k){
+    return '<div class="fstep"><span>'+x[0]+'</span><i class="fbar" style="width:'+Math.round(x[1]/mx*100)+'%"></i><b>'+x[1]+(k?' · '+pct(x[1],V)+'%':'')+'</b></div>';
+  }).join('')+'<p class="muted" style="margin:8px 0 0">Написали в WhatsApp без корзины: '+(S2.chats||0)+(S2.abroad?' (из них из другой страны: '+S2.abroad+')':'')+'. Каждый посетитель считается один раз.</p>';
+  var src=S2.by_source||[];
+  $('#stSrc').innerHTML=src.length?'<table class="srct"><tr><th>Источник</th><th>Посет.</th><th>Заявки</th><th>Заказы</th><th>Выручка</th></tr>'+src.map(function(r){
+    return '<tr><td>'+esc(srcName(r.source))+'</td><td>'+r.visitors+'</td><td>'+r.orders+'</td><td>'+r.confirmed+'</td><td>'+fmt(r.revenue||0)+'</td></tr>';}).join('')+'</table>':'<p class="muted">Пока нет данных.</p>';
+  var top=S2.top||[];var nm={};items.forEach(function(i){nm[i.id]=i.name;});
   $('#stTop').innerHTML=top.length?top.map(function(t){
-    return '<div class="row"><div class="mid"><div class="nm">'+esc(nm[t[0]]||t[0])+'</div><small class="muted">'+t[1]+' раз в заявке</small></div></div>';
-  }).join(''):'<p class="muted">Пока нет данных — появятся, когда клиенты начнут добавлять букеты.</p>';
+    return '<div class="row"><div class="mid"><div class="nm">'+esc(nm[t.id]||t.name||t.id)+'</div><small class="muted">в заявках: '+t.qty+' шт.'+(t.qty_confirmed?' · в заказах: '+t.qty_confirmed+' шт.':'')+'</small></div></div>';
+  }).join(''):'<p class="muted">Пока нет данных — появятся, когда клиенты начнут отправлять заявки.</p>';
   $('#stOrders').innerHTML=O.length?O.map(ordHtml).join(''):'<p class="muted">Заявок за период нет.</p>';
   document.querySelectorAll('#stOrders .oa button').forEach(function(b){b.onclick=function(){setStatus(b.dataset.id,b.dataset.s);};});
 }
@@ -490,14 +511,21 @@ function ordHtml(o){
   var when=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   var li=(o.items||[]).map(function(i){return esc(i.name)+' × '+(i.q||1)+(i.price?' — '+fmt(i.price*(i.q||1))+' сом':'');}).join('<br>');
   return '<div class="ord '+(o.status==='confirmed'?'ok':(o.status==='cancelled'?'no':''))+'">'
-   +'<div class="oh">'+when+' · '+(o.mode==='pickup'?'самовывоз':'доставка')+'<b>'+fmt(o.total)+' сом</b></div>'
+   +'<div class="oh">'+when+' · '+(o.mode==='pickup'?'самовывоз':'доставка')+' · '+esc(srcName(o.source))+'<b>'+(o.total?fmt(o.total)+' сом':'цена не указана')+'</b></div>'
    +'<div class="oi">'+li+'</div>'
+   +'<label class="fsum">Фактическая сумма, сом <input inputmode="numeric" data-fin="'+o.id+'" value="'+(o.final_total!=null?o.final_total:(o.total||''))+'"></label>'
    +'<div class="oa"><button type="button" data-s="confirmed" data-id="'+o.id+'">Заказ состоялся</button>'
    +'<button type="button" data-s="cancelled" data-id="'+o.id+'">Не состоялся</button>'
    +'<button type="button" data-s="new" data-id="'+o.id+'">Сбросить</button></div></div>';
 }
 async function setStatus(id,st){
-  var r=await sb.from('orders').update({status:st}).eq('id',id).select();
+  var row={status:st};
+  if(st==='confirmed'){
+    var inp=document.querySelector('[data-fin="'+id+'"]'),v=parseInt(String(inp?inp.value:'').replace(/\D/g,''),10);
+    if(!v){toast('Укажите фактическую сумму заказа','bad');if(inp)inp.focus();return;}
+    row.final_total=v;
+  }else if(st==='new'){row.final_total=null;}
+  var r=await sb.from('orders').update(row).eq('id',id).select('id');
   if(r.error||!r.data.length){toast('Нет прав на изменение','bad');return;}
   toast('Отмечено','ok');stats();
 }
