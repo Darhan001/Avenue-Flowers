@@ -25,7 +25,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Бигуди кочкул-кызыл хризантемалары"
   },
   {
    "id": "bright-mix",
@@ -41,7 +42,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Экзотикалык гүлдөрдөн жаркын букет"
   },
   {
    "id": "luxury-mix",
@@ -57,7 +59,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Кооз микс букет"
   },
   {
    "id": "blue-wrap",
@@ -73,7 +76,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Көгүлтүр ороодогу аралаш букет"
   },
   {
    "id": "dutch-roses",
@@ -89,7 +93,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Голландиялык розалардан кучак букет"
   },
   {
    "id": "pink-spray-basket-9000",
@@ -105,7 +110,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "published_label": null
+   "published_label": null,
+   "name_ky": "Себеттеги бадал розалар"
   },
   {
    "id": "pink-roses-box-10000",
@@ -121,7 +127,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "published_label": null
+   "published_label": null,
+   "name_ky": "Кутудагы ак-кызгылт розалар"
   },
   {
    "id": "ohara-roses",
@@ -137,7 +144,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Охара пион сымал розалары"
   },
   {
    "id": "combo-carnations",
@@ -153,7 +161,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Жаркын комбо: гвоздикалар жана коёнчок"
   },
   {
    "id": "combo-hydrangea",
@@ -169,7 +178,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Сүйкүмдүү комбо: гортензия жана коёнчок"
   },
   {
    "id": "combo-bear",
@@ -185,7 +195,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Комбо: пион сымал розалар жана аюу"
   },
   {
    "id": "combo-basket",
@@ -202,7 +213,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "price_scope": "за комплект"
+   "price_scope": "за комплект",
+   "name_ky": "Джумилия сортундагы 101 розадан себет жана таттуу себет"
   },
   {
    "id": "toy-bouquet",
@@ -218,7 +230,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Оюнчуктар менен тренддеги букет"
   },
   {
    "id": "toy-bunnies",
@@ -235,7 +248,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "price_scope": "за штуку"
+   "price_scope": "за штуку",
+   "name_ky": "Көйнөкчөн коёнчоктор"
   },
   {
    "id": "toy-teddy",
@@ -252,7 +266,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "price_scope": "за штуку"
+   "price_scope": "за штуку",
+   "name_ky": "Свитерчен Тедди аюулар"
   },
   {
    "id": "toy-white-bears",
@@ -269,7 +284,8 @@
    "status": "photo_confirmed",
    "visible": true,
    "need": null,
-   "price_scope": "за штуку"
+   "price_scope": "за штуку",
+   "name_ky": "Ак аюулар"
   },
   {
    "id": "kyz-set-3x51",
@@ -285,7 +301,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Кыз узатуу топтому: 51 розадан 3 букет"
   },
   {
    "id": "ev-sabina",
@@ -301,7 +318,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Кыз узатууга фотозона"
   },
   {
    "id": "ev-dinara",
@@ -317,7 +335,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Dinara Qyz Uzatu фотозонасы"
   },
   {
    "id": "ev-pink",
@@ -333,7 +352,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Инициалдары бар пудра түстөгү фотозона"
   },
   {
    "id": "ev-bermet",
@@ -349,7 +369,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "«Бермет» бирюза фотозонасы"
   },
   {
    "id": "ev-garden",
@@ -365,7 +386,8 @@
    "available": null,
    "status": "photo_confirmed",
    "visible": true,
-   "need": null
+   "need": null,
+   "name_ky": "Бакчадагы көчмө салтанат"
   }
  ],
  "events": {
